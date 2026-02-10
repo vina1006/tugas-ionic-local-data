@@ -1,0 +1,66 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>
+      Data Mahasiswa
+    </ion-title>
+
+    <!-- Tombol biasa di Header -->
+    <ion-buttons slot="end">
+      <ion-button routerLink="/tambah-mhs">Tambah Mahasiswa</ion-button>
+    </ion-buttons>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list>
+    <ion-item *ngFor="let mhs of dataMahasiswa">
+      <ion-label>
+        <h2>{{ mhs.nama }}</h2>
+        <p>NIM: {{ mhs.nim || '-' }}</p>
+        <p>Jurusan: {{ 
+          mhs.jurusan === 'TI' ? 'Teknik Informatika' : 
+          mhs.jurusan === 'SI' ? 'Sistem Informasi' : 
+          mhs.jurusan === 'DKV' ? 'Desain Komunikasi Visual' : 
+          mhs.jurusan 
+        }}</p>
+      </ion-label>
+      
+      <!-- Tombol Edit -->
+      <ion-button 
+        slot="end" 
+        color="primary" 
+        fill="clear"
+        (click)="editMahasiswa(mhs)">
+        <ion-icon name="create" slot="icon-only"></ion-icon>
+      </ion-button>
+      
+      <!-- Tombol Hapus -->
+      <ion-button 
+        slot="end" 
+        color="danger" 
+        fill="clear"
+        (click)="hapusMahasiswa(mhs.id, mhs.nama)">
+        <ion-icon name="trash" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-item>
+  </ion-list>
+
+  <!-- Tampilan jika data kosong -->
+  <div class="empty-state" *ngIf="dataMahasiswa.length === 0">
+    <ion-icon name="people-outline" size="large"></ion-icon>
+    <h3>Belum ada data mahasiswa</h3>
+    <p>Tambahkan data mahasiswa pertama Anda</p>
+    
+    <ion-button routerLink="/tambah-mhs">
+      Tambah Data Pertama
+    </ion-button>
+  </div>
+
+  <!-- Button tambah melayang -->
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button routerLink="/tambah-mhs">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>
